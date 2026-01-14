@@ -1,0 +1,90 @@
+[gd_scene load_steps=4 format=3 uid="uid://ddg8rq82jn0jr"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_4kr5t"]
+[ext_resource type="Texture2D" uid="uid://7m6ivpckuoda" path="res://assets/wallpaper.jpg" id="1_08xum"]
+
+[sub_resource type="GDScript" id="GDScript_04tnn"]
+script/source = "extends Button
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_4kr5t")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(1.83333, 1.83333)
+texture = ExtResource("1_08xum")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Stop" type="Button" parent="."]
+offset_left = 12.0
+offset_top = 247.0
+offset_right = 161.0
+offset_bottom = 305.0
+text = "PARAR"
+script = SubResource("GDScript_04tnn")
+
+[node name="Bet" type="Button" parent="."]
+offset_left = -159.0
+offset_top = 247.0
+offset_right = -10.0
+offset_bottom = 305.0
+text = "APOSTAR"
+script = SubResource("GDScript_04tnn")
+
+[node name="Continue" type="Button" parent="."]
+visible = false
+offset_left = -74.0
+offset_top = 247.0
+offset_right = 75.0
+offset_bottom = 305.0
+text = "CONTINUAR"
+script = SubResource("GDScript_04tnn")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -163.0
+offset_top = 147.0
+offset_right = 154.0
+offset_bottom = 182.0
+theme_override_font_sizes/font_size = 25
+text = "Pontos: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Player Victory" type="Label" parent="."]
+offset_left = -563.0
+offset_top = -312.0
+offset_right = -353.0
+offset_bottom = -277.0
+theme_override_font_sizes/font_size = 25
+text = "Você: 0"
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Bot Victory" type="Label" parent="."]
+offset_left = -563.0
+offset_top = -265.0
+offset_right = -353.0
+offset_bottom = -230.0
+theme_override_font_sizes/font_size = 25
+text = "Casa: 0"
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.7
+
+[connection signal="pressed" from="Stop" to="." method="_on_stop_pressed"]
+[connection signal="pressed" from="Bet" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Continue" to="." method="_on_restart_pressed"]

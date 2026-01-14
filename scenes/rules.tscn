@@ -1,0 +1,51 @@
+[gd_scene load_steps=3 format=3 uid="uid://cvo2wpmkb2nau"]
+
+[ext_resource type="Script" path="res://scripts/regras.gd" id="1_al42d"]
+[ext_resource type="Texture2D" uid="uid://7m6ivpckuoda" path="res://assets/wallpaper.jpg" id="2_e60eh"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_al42d")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(1.83333, 1.83333)
+texture = ExtResource("2_e60eh")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Label" type="Label" parent="."]
+offset_left = -314.0
+offset_top = -224.0
+offset_right = 322.0
+offset_bottom = 212.0
+theme_override_font_sizes/font_size = 24
+text = "Aposte até alcançar um valor desejável, ao parar será a vez da Casa apostar
+
+Nem você nem a casa podem ultrapassar o valor de 7.5, caso isso ocorra
+o ponto irá para o outro jogador.
+
+O objetivo é alcançar o número mais próximo de 7.5 possível em comparação
+a Casa."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="regras" type="Label" parent="."]
+offset_left = -44.0
+offset_top = -300.0
+offset_right = 52.0
+offset_bottom = -217.0
+theme_override_font_sizes/font_size = 60
+text = "REGRAS"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Jogar" type="Button" parent="."]
+offset_left = -121.0
+offset_top = 204.0
+offset_right = 125.0
+offset_bottom = 286.0
+theme_override_font_sizes/font_size = 40
+text = "VOLTAR"
+
+[connection signal="pressed" from="Jogar" to="." method="_on_jogar_pressed"]
